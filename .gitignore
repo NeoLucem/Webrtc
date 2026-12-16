@@ -5,3 +5,5 @@ client/dist/
 certs/
 *.log
 .env
+.env.example
+README.md
