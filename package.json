@@ -1,0 +1,24 @@
+{
+  "name": "ciras-chat",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "dev": "npm run dev -w server",
+    "test": "npm test -w server && npm test -w client",
+    "test:e2e": "npm run build && node --test --test-force-exit --test-concurrency=1 --test-reporter=spec e2e/",
+    "test:all": "npm test && npm run test:e2e"
+  },
+  "allowScripts": {
+    "@embedded-postgres/windows-x64@19.0.0-beta.20": true,
+    "esbuild@0.28.2": true
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
